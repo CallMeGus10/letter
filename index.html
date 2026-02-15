@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+/* Star Canvas */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Sections */
+.section {
+    position: absolute;
+    width: 100%;
+    top: 30vh;
+    transition: opacity 1s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    margin: 15px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes-btn {
+    background: #ff4b7d;
+    color: white;
+}
+
+.no-btn {
+    background: white;
+    color: black;
+    position: relative;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Story */
+.story-text {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin: 20px auto;
+    min-height: 100px;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.final-screen {
+    display: none;
+    font-size: 2rem;
+    margin-top: 30px;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4b7d; }
+    to { text-shadow: 0 0 25px #ff80aa; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- Question Section -->
+<div class="section" id="questionSection">
+    <h1>Porunno ente koode? ❤️</h1>
+    <button class="yes-btn" onclick="startStory()">Yes 💖</button>
+    <button class="no-btn" id="noBtn">No 😏</button>
+</div>
+
+<!-- Story Section -->
+<div class="section hidden" id="storySection">
+    <h1>Hi Ponne ❤️</h1>
+    <div class="story-text" id="story"></div>
+    <div class="final-screen" id="finalMessage">
+        No matter the date...  
+        No matter the distance...  
+        I choose you.  
+        Every single time. 💍❤️  
+        <br><br>
+        I Love You.
+    </div>
+</div>
+
+<script>
+
+/* Star Background */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+for (let i = 0; i < 200; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.5,
+        velocity: Math.random() * 0.5
+    });
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "white";
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fill();
+        star.y += star.velocity;
+        if (star.y > canvas.height) star.y = 0;
+    });
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* NO Button Runs Away */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* Start Story */
+const storyLines = [
+    "February 14th is just a date",
+    "love doesn't follow dates.",
+    "And today...",
+    "I want you to know that..",
+];
+
+let lineIndex = 0;
+
+function startStory() {
+    document.getElementById("questionSection").classList.add("hidden");
+    document.getElementById("storySection").classList.remove("hidden");
+    showNextLine();
+}
+
+function showNextLine() {
+    if (lineIndex < storyLines.length) {
+        const storyDiv = document.getElementById("story");
+        storyDiv.style.opacity = 0;
+        setTimeout(() => {
+            storyDiv.innerText = storyLines[lineIndex];
+            storyDiv.style.opacity = 1;
+            lineIndex++;
+            setTimeout(showNextLine, 2500);
+        }, 500);
+    } else {
+        document.getElementById("finalMessage").style.display = "block";
+    }
+}
+
+</script>
+
+</body>
+</html>
